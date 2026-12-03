@@ -1043,7 +1043,21 @@ body {
 
     .nav-brand .logo { height: 38px; }
 
-    .hero { background-attachment: scroll; }
+    .hero {
+        background-attachment: scroll;
+        /* The mobile URL bar makes 100vh taller than the screen; svh tracks the
+           visible box, with vh left in as the fallback for older browsers. */
+        min-height: 100vh;
+        min-height: 100svh;
+        /* The stack is taller than the fold on most phones, so centring it has no
+           slack to give and the mark lands flush under the navbar. Start at the top
+           and reserve the navbar's 72px plus breathing room, so the float keyframe's
+           -8px rise can't tuck the hexagon under the bar. */
+        align-items: flex-start;
+        padding-top: calc(72px + 2rem);
+        padding-bottom: 3rem;
+    }
+
     .hero .container { grid-template-columns: 1fr; gap: 2rem; }
     .hero-graphic { order: -1; }
     .floating-logo { height: 190px; }
@@ -1067,6 +1081,8 @@ body {
 @media (max-width: 480px) {
     .container { padding: 0 16px; }
     .section { padding: 3.5rem 0; }
+    /* Shorter mark on small phones, so the hero CTAs sit higher up the stack. */
+    .floating-logo { height: 150px; }
     .stats-bar-grid { grid-template-columns: repeat(2, 1fr); }
     .contact-form-wrap { padding: 1.75rem; }
 }
