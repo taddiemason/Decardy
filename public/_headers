@@ -1,15 +1,16 @@
+# Kept in step with the _headers at the repo root, which is the one actually
+# served. See the notes there for why the policy sits on /* rather than /*.html
+# and why these revalidate rather than cache.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   X-XSS-Protection: 1; mode=block
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self';
 
-# Kept in step with the _headers at the repo root, which is the one actually
-# served. See the note there for why these three revalidate rather than cache.
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
-  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self';
 
 /*.css
   Cache-Control: public, max-age=0, must-revalidate
