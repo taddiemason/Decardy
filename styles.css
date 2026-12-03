@@ -354,7 +354,7 @@ body {
     align-items: center;
     justify-content: center;
     backdrop-filter: blur(8px);
-    animation: float 6s ease-in-out infinite;
+    animation: float 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
     box-shadow: 0 24px 64px rgba(0,0,0,0.35);
     position: relative;
 }
@@ -368,9 +368,13 @@ body {
     filter: drop-shadow(0 6px 18px rgba(0,0,0,0.35));
 }
 
+/* Quarter-point stops so the turnaround stays continuous. A two-stop version
+   restarts its easing at 50%, which puts a faint hitch at the top and bottom. */
 @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50%       { transform: translateY(-18px); }
+    0%, 100% { translate: 0 0; }
+    25%      { translate: 0 -6px; }
+    50%      { translate: 0 -8px; }
+    75%      { translate: 0 -6px; }
 }
 
 /* ── Stats bar ───────────────────────────── */
@@ -1087,5 +1091,12 @@ body {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+
+    /* The blanket rule above still runs one cycle, which leaves the card wherever
+       that cycle ends. Drop the animation so it rests where it is laid out. */
+    .floating-card {
+        animation: none !important;
+        translate: 0 0;
     }
 }

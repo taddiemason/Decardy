@@ -73,6 +73,13 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 const navbar = document.getElementById('navbar');
 const sections = document.querySelectorAll('section[id]');
 
+// Hero text drifts as it scrolls away. The card's floating motion lives entirely in
+// CSS and is deliberately not touched here — driving the graphic from scroll as well
+// made the two compose into movement that tracked neither.
+const heroContent = document.querySelector('.hero-content');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let heroParallaxApplied = false;
+
 window.addEventListener('scroll', () => {
     const scrolled = window.pageYOffset;
 
@@ -94,16 +101,18 @@ window.addEventListener('scroll', () => {
         }
     });
 
-    // Parallax on hero
-    if (scrolled < window.innerHeight) {
-        const heroContent = document.querySelector('.hero-content');
-        const heroGraphic = document.querySelector('.hero-graphic');
-        if (heroContent) {
+    // Parallax on hero text
+    if (heroContent && !prefersReducedMotion) {
+        if (scrolled < window.innerHeight) {
             heroContent.style.transform = `translateY(${scrolled * 0.4}px)`;
-            heroContent.style.opacity = String(1 - scrolled / 600);
-        }
-        if (heroGraphic) {
-            heroGraphic.style.transform = `translateY(${scrolled * 0.25}px)`;
+            heroContent.style.opacity = String(Math.max(0, 1 - scrolled / 600));
+            heroParallaxApplied = true;
+        } else if (heroParallaxApplied) {
+            // Past the fold this branch stops running, so the last values have to be
+            // cleared or they stay frozen on the element until you scroll back up.
+            heroContent.style.transform = '';
+            heroContent.style.opacity = '';
+            heroParallaxApplied = false;
         }
     }
 }, { passive: true });
@@ -144,13 +153,6 @@ if (contactForm) {
                 submitBtn.disabled = false;
             }, 3000);
         }, 1500);
-    });
-}
-
-// Reduced motion
-if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('.floating-card').forEach(card => {
-        card.style.animation = 'none';
     });
 }
 
