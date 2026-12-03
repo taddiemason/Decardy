@@ -78,7 +78,15 @@ const sections = document.querySelectorAll('section[id]');
 // made the two compose into movement that tracked neither.
 const heroContent = document.querySelector('.hero-content');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Mirrors the 768px breakpoint in the stylesheet, where the hero stacks.
+const heroParallaxQuery = window.matchMedia('(min-width: 769px)');
 let heroParallaxApplied = false;
+
+function clearHeroParallax() {
+    heroContent.style.transform = '';
+    heroContent.style.opacity = '';
+    heroParallaxApplied = false;
+}
 
 window.addEventListener('scroll', () => {
     const scrolled = window.pageYOffset;
@@ -101,21 +109,27 @@ window.addEventListener('scroll', () => {
         }
     });
 
-    // Parallax on hero text
-    if (heroContent && !prefersReducedMotion) {
-        if (scrolled < window.innerHeight) {
+    // Parallax on hero text — desktop only. On phones the hero stack is taller than the
+    // fold, so drifting and fading it hides the CTAs as the user scrolls toward them.
+    if (heroContent) {
+        const parallaxOn = !prefersReducedMotion && heroParallaxQuery.matches;
+        if (parallaxOn && scrolled < window.innerHeight) {
             heroContent.style.transform = `translateY(${scrolled * 0.4}px)`;
             heroContent.style.opacity = String(Math.max(0, 1 - scrolled / 600));
             heroParallaxApplied = true;
         } else if (heroParallaxApplied) {
             // Past the fold this branch stops running, so the last values have to be
             // cleared or they stay frozen on the element until you scroll back up.
-            heroContent.style.transform = '';
-            heroContent.style.opacity = '';
-            heroParallaxApplied = false;
+            clearHeroParallax();
         }
     }
 }, { passive: true });
+
+// Rotating a phone into landscape can cross the breakpoint without a scroll event, which
+// would leave the last drift and fade frozen on the element.
+heroParallaxQuery.addEventListener('change', () => {
+    if (!heroParallaxQuery.matches && heroParallaxApplied) clearHeroParallax();
+});
 
 // Fade-up scroll animations
 const fadeObserver = new IntersectionObserver((entries) => {
