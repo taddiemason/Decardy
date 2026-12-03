@@ -71,7 +71,7 @@ body {
 .nav-brand { display: flex; align-items: center; }
 
 .nav-brand .logo {
-    height: 52px;
+    height: 44px;
     width: auto;
     display: block;
     transition: var(--transition);
@@ -359,11 +359,13 @@ body {
     position: relative;
 }
 
+/* The mark is taller than it is wide, so it is sized off the card's height.
+   No colour filter here — the reversed asset is already drawn for dark grounds. */
 .floating-logo {
-    width: 75%;
-    height: auto;
-    object-fit: contain;
-    filter: brightness(0) invert(1) drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+    height: 62%;
+    width: auto;
+    display: block;
+    filter: drop-shadow(0 6px 18px rgba(0,0,0,0.35));
 }
 
 @keyframes float {
@@ -1042,6 +1044,8 @@ body {
 
     .nav-link { width: 100%; padding: 0.75rem 1rem; font-size: 1rem; }
     .nav-link.cta { margin-left: 0; margin-top: 0.5rem; text-align: center; }
+
+    .nav-brand .logo { height: 38px; }
 
     .hero { background-attachment: scroll; }
     .hero .container { grid-template-columns: 1fr; gap: 2rem; }
