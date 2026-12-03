@@ -66,7 +66,7 @@ body {
 }
 
 .nav-brand .logo {
-    height: 60px;
+    height: 46px;
     width: auto;
     display: block;
     transition: var(--transition);
@@ -212,10 +212,9 @@ body {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 105%;
-    height: auto;
-    max-width: 315px;
-    object-fit: contain;
+    height: 70%;
+    width: auto;
+    max-height: 280px;
     filter: drop-shadow(0 0 20px rgba(108, 92, 231, 0.4));
 }
 
@@ -698,8 +697,8 @@ body {
     }
 
     .floating-logo {
-        width: 96%;
-        max-width: 210px;
+        height: 70%;
+        max-height: 196px;
     }
 
     .about-grid {
