@@ -344,28 +344,15 @@ body {
     position: relative;
 }
 
-.floating-card {
-    width: 320px;
-    height: 320px;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    backdrop-filter: blur(8px);
-    animation: float 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-    box-shadow: 0 24px 64px rgba(0,0,0,0.35);
-    position: relative;
-}
-
-/* The mark is taller than it is wide, so it is sized off the card's height.
-   No colour filter here — the reversed asset is already drawn for dark grounds. */
+/* The mark stands on its own here — no panel behind it. The shadow is doing the
+   work the card used to do, lifting it off a busy photograph. No colour filter:
+   the reversed asset is already drawn for dark grounds. */
 .floating-logo {
-    height: 62%;
+    height: 280px;
     width: auto;
     display: block;
-    filter: drop-shadow(0 6px 18px rgba(0,0,0,0.35));
+    animation: float 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    filter: drop-shadow(0 10px 28px rgba(0,0,0,0.45));
 }
 
 /* Quarter-point stops so the turnaround stays continuous. A two-stop version
@@ -1054,7 +1041,7 @@ body {
     .hero { background-attachment: scroll; }
     .hero .container { grid-template-columns: 1fr; gap: 2rem; }
     .hero-graphic { order: -1; }
-    .floating-card { width: 200px; height: 200px; }
+    .floating-logo { height: 190px; }
     .hero-badges { display: none; }
 
     .stats-bar-grid { grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(255,255,255,0.1); }
@@ -1093,9 +1080,9 @@ body {
         transition-duration: 0.01ms !important;
     }
 
-    /* The blanket rule above still runs one cycle, which leaves the card wherever
+    /* The blanket rule above still runs one cycle, which leaves the mark wherever
        that cycle ends. Drop the animation so it rests where it is laid out. */
-    .floating-card {
+    .floating-logo {
         animation: none !important;
         translate: 0 0;
     }
