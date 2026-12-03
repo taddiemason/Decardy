@@ -8,13 +8,18 @@
 # files; both are needed or Plus Jakarta Sans falls back the moment this policy
 # starts being enforced. images.unsplash.com is covered by the https: source in
 # img-src, which the hero background needs.
+#
+# static.cloudflareinsights.com is the Web Analytics beacon. Cloudflare injects
+# it at the edge rather than from this repo, so it is invisible locally and only
+# shows up as a violation against the deployed site; it reports to
+# cloudflareinsights.com, hence the connect-src entry.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   X-XSS-Protection: 1; mode=block
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
-  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self';
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self';
 
 # The markup and the stylesheet it points at have to move together. Because the
 # filenames carry no version hash, any max-age above zero lets a browser pair new
